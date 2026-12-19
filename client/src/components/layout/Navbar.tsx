@@ -5,6 +5,7 @@ import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useSiteData } from "@/contexts/SiteDataContext";
 import { Button } from "@/components/ui/button";
+import Logo from "@/components/Logo";
 
 export default function Navbar() {
   const { scrollYProgress } = useScroll();
@@ -55,9 +56,7 @@ export default function Navbar() {
           {/* Brand Logo */}
           <Link href="/">
             <div className="flex items-center space-x-2.5 cursor-pointer group">
-              <span className="text-xl md:text-2xl font-serif font-bold tracking-tight text-primary transition-all duration-300 group-hover:italic">
-                {siteData.general.companyName}
-              </span>
+              <Logo className="text-primary transition-opacity duration-300 group-hover:opacity-80" />
               <span className="hidden lg:inline-flex items-center gap-1.5 text-[9px] uppercase font-mono tracking-widest text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> Available
               </span>

@@ -3,6 +3,7 @@ import { SocialIcon } from "react-social-icons";
 import { useSiteData } from "@/contexts/SiteDataContext";
 import { Shield, Clock, MapPin, Mail, Phone } from "lucide-react";
 import { useState, useEffect } from "react";
+import Logo from "@/components/Logo";
 
 export default function Footer() {
   const { siteData } = useSiteData();
@@ -33,9 +34,7 @@ export default function Footer() {
           {/* Brand & Mission */}
           <div className="space-y-4">
             <Link href="/" className="inline-block">
-              <h3 className="text-2xl font-serif font-bold text-primary-foreground hover:opacity-90 transition-opacity">
-                {siteData.general.companyName}
-              </h3>
+              <Logo className="text-primary-foreground hover:opacity-90 transition-opacity" />
             </Link>
             <p className="text-xs text-primary-foreground/75 leading-relaxed max-w-xs font-sans">
               {siteData.general.shortBio}

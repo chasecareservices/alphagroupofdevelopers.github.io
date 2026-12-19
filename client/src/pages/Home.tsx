@@ -140,8 +140,12 @@ export default function Home() {
                         >
                           <div className="bg-secondary/40 p-4 rounded-xl border border-border shadow-2xl overflow-hidden aspect-[4/3]">
                             <img
-                              src={slide.image || "/alpha_banner.png"}
+                              src={slide.image || "/alpha_banner.webp"}
                               alt="AlphaGroupOfDevelopers showcase"
+                              width={1200}
+                              height={900}
+                              loading={index === 0 ? "eager" : "lazy"}
+                              decoding="async"
                               className="w-full h-full object-cover rounded-lg"
                             />
                           </div>

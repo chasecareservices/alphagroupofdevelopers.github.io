@@ -1,7 +1,9 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import { useEffect } from "react";
+import { Route, Switch, useLocation } from "wouter";
+import { getPageMeta } from "@shared/pageMeta";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { SiteDataProvider } from "./contexts/SiteDataContext";
@@ -18,6 +20,17 @@ import Terms from "./pages/Terms";
 import Privacy from "./pages/Privacy";
 import Licensing from "./pages/Licensing";
 import Admin from "./pages/Admin";
+
+/** Keeps the tab title and description in step with the current page. */
+function PageMeta() {
+  const [location] = useLocation();
+  useEffect(() => {
+    const meta = getPageMeta(location);
+    document.title = meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
+  }, [location]);
+  return null;
+}
 
 function Router() {
   return (
@@ -48,6 +61,7 @@ function App() {
               <TooltipProvider>
                 <CustomCursor />
                 <Toaster richColors position="top-right" />
+                <PageMeta />
                 <Router />
               </TooltipProvider>
             </SmoothScroll>
