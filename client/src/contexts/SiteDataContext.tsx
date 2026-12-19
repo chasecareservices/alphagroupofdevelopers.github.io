@@ -14,7 +14,11 @@ import {
   TestimonialItem,
   SocialLink
 } from "@/types/site";
-import { initialSiteData } from "@/data/initialSiteData";
+import { initialSiteData as publishedSiteData } from "@/data/initialSiteData";
+import { withJoinedTeam } from "@/data/joinedTeam";
+
+// Published content plus anyone who has added themselves via /join since the last publish.
+const initialSiteData = { ...publishedSiteData, team: withJoinedTeam(publishedSiteData.team) };
 import { toast } from "sonner";
 
 const STORAGE_KEY = "alpha_site_data_v2";
@@ -63,7 +67,7 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
           services: parsed.services || initialSiteData.services,
           workflow: parsed.workflow || initialSiteData.workflow,
           projects: parsed.projects || initialSiteData.projects,
-          team: parsed.team || initialSiteData.team,
+          team: withJoinedTeam(parsed.team || publishedSiteData.team),
           insights: parsed.insights || initialSiteData.insights,
           testimonials: parsed.testimonials || initialSiteData.testimonials,
         };

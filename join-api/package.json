@@ -1,0 +1,7 @@
+{
+  "name": "alpha-join-api",
+  "private": true,
+  "type": "module",
+  "description": "Receives team-member sign-ups from alphagroupofdevelopers.com/join and saves them to the site repository.",
+  "engines": { "node": ">=18" }
+}
