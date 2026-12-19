@@ -46,6 +46,10 @@ export const PAGE_META: Record<string, PageMeta> = {
     description:
       "Articles from the AlphaGroupOfDevelopers team on building reliable software for African markets.",
   },
+  "/events": {
+    title: `Events & Gallery | ${SITE_NAME}`,
+    description: "Photos of the AlphaGroupOfDevelopers team at Ghana tech meetups, summits and roundtables, plus our flyers.",
+  },
   "/contact": {
     title: `Contact Us | ${SITE_NAME}`,
     description:

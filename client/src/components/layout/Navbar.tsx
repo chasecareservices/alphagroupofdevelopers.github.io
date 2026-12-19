@@ -39,6 +39,7 @@ export default function Navbar() {
     { name: "The Team", path: "/team" },
     { name: "Services", path: "/services" },
     { name: "Projects", path: "/projects" },
+    { name: "Events", path: "/events" },
     { name: "Insights", path: "/insights" },
     { name: "Contact", path: "/contact" },
   ];
