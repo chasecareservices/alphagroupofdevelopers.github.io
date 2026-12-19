@@ -5,7 +5,6 @@
  */
 
 import { SiteData } from "@/types/site";
-import { joinedTeam } from "@/data/joinedTeam";
 
 const GITHUB_API = "https://api.github.com";
 const REPO_OWNER = "chasecareservices";
@@ -38,8 +37,7 @@ function generateSiteDataFile(data: SiteData): string {
   // Strip lastUpdated before writing (it's runtime metadata)
   const { lastUpdated, ...cleanData } = data as SiteData & { lastUpdated?: string };
   const jsonString = JSON.stringify(cleanData, null, 2);
-  return `import { SiteData } from "@/types/site";
-import { joinedTeam } from "@/data/joinedTeam";\n\nexport const initialSiteData: SiteData = ${jsonString};\n`;
+  return `import { SiteData } from "@/types/site";\n\nexport const initialSiteData: SiteData = ${jsonString};\n`;
 }
 
 interface GitHubFileInfo {
@@ -117,47 +115,7 @@ export async function commitSiteDataToGitHub(
   }
 
   const result = await res.json() as { commit: { html_url: string } };
-
-  // 4. The published file now holds everyone who had joined via /join, so take
-  //    them out of teamJoined.json. Anyone who joined after this page was
-  //    loaded stays there until the next publish.
-  try {
-    await pruneJoinedTeam(token, siteData);
-  } catch (e) {
-    console.warn("Published, but could not tidy teamJoined.json", e);
-  }
-
   return { success: true, commitUrl: result.commit.html_url };
-}
-
-const JOINED_PATH = "client/src/data/teamJoined.json";
-
-async function pruneJoinedTeam(token: string, siteData: SiteData) {
-  const headers = {
-    Authorization: `Bearer ${token}`,
-    Accept: "application/vnd.github+json",
-    "X-GitHub-Api-Version": "2022-11-28",
-  };
-  const url = `${GITHUB_API}/repos/${REPO_OWNER}/${REPO_NAME}/contents/${JOINED_PATH}`;
-  const res = await fetch(`${url}?ref=${BRANCH}`, { headers });
-  if (!res.ok) return;
-  const file = (await res.json()) as { sha: string; content: string };
-  const current = JSON.parse(decodeURIComponent(escape(atob(file.content.replace(/\n/g, ""))))) as { id?: string }[];
-  // Seen = already in this build (so the admin could keep or delete them) or now published.
-  const seen = new Set([...joinedTeam.map((m) => m.id), ...siteData.team.map((m) => m.id)]);
-  const remaining = Array.isArray(current) ? current.filter((m) => !m?.id || !seen.has(m.id)) : [];
-  if (Array.isArray(current) && remaining.length === current.length) return;
-  const text = JSON.stringify(remaining, null, 2) + "\n";
-  await fetch(url, {
-    method: "PUT",
-    headers: { ...headers, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      message: "Move joined team members into the published site data",
-      content: btoa(unescape(encodeURIComponent(text))),
-      sha: file.sha,
-      branch: BRANCH,
-    }),
-  });
 }
 
 /**
