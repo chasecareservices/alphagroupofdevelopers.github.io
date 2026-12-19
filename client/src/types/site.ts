@@ -78,6 +78,10 @@ export interface ProjectItem {
   link?: string;
   year?: string;
   featured?: boolean;
+  /** Cover picture, e.g. /projects/allshop-ghana.webp */
+  image?: string;
+  /** Short product video (MP4), shown on the Projects page with the image as its poster. */
+  video?: string;
 }
 
 export interface TeamMember {

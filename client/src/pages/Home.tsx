@@ -275,6 +275,17 @@ export default function Home() {
                   className="group bg-card/60 border border-border hover:border-primary/50 transition-all duration-300 p-8 rounded-lg flex flex-col justify-between"
                 >
                   <div>
+                    {project.image && (
+                      <img
+                        src={project.image}
+                        alt={`${project.client} screenshot`}
+                        width={1280}
+                        height={720}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full aspect-video object-cover rounded-md border border-border mb-6"
+                      />
+                    )}
                     <div className="flex items-center justify-between mb-4">
                       <span className="text-[10px] font-mono uppercase bg-secondary px-2.5 py-1 rounded text-primary">
                         {project.category}

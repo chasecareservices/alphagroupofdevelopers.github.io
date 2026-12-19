@@ -126,7 +126,13 @@ export default function Projects() {
 
                         <div>
                           <h3 className="text-2xl md:text-4xl font-serif font-bold text-primary group-hover:italic transition-all">
-                            {item.client}
+                            {item.link ? (
+                              <a href={item.link} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                                {item.client}
+                              </a>
+                            ) : (
+                              item.client
+                            )}
                           </h3>
                           {item.title && (
                             <p className="text-xs font-mono uppercase tracking-wider text-primary/70 mt-1">
@@ -149,14 +155,46 @@ export default function Projects() {
                             </span>
                           ))}
                         </div>
+
+                        {(item.video || item.image) && (
+                          <div className="pt-4 max-w-2xl">
+                            {item.video ? (
+                              <video
+                                controls
+                                playsInline
+                                preload="none"
+                                poster={item.image}
+                                className="w-full aspect-video rounded-lg border border-border bg-black object-contain"
+                                aria-label={`${item.client} product video`}
+                              >
+                                <source src={item.video} type="video/mp4" />
+                              </video>
+                            ) : (
+                              <img
+                                src={item.image}
+                                alt={`${item.client} screenshot`}
+                                width={1280}
+                                height={720}
+                                loading="lazy"
+                                decoding="async"
+                                className="w-full aspect-video rounded-lg border border-border object-cover"
+                              />
+                            )}
+                          </div>
+                        )}
                       </div>
 
                       <div className="self-end md:self-center shrink-0">
                         {item.link ? (
-                          <div className="flex items-center gap-1.5 text-xs font-mono text-primary group-hover:underline">
+                          <a
+                            href={item.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1.5 text-xs font-mono text-primary hover:underline"
+                          >
                             <span>Open Project</span>
                             <ExternalLink size={16} className="text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                          </div>
+                          </a>
                         ) : (
                           <div className="text-xs font-mono text-muted-foreground/50">
                             Enterprise Internal
@@ -166,19 +204,8 @@ export default function Projects() {
                     </div>
                   );
 
-                  return item.link ? (
-                    <a
-                      key={item.id || index}
-                      href={item.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block focus:outline-none"
-                    >
-                      {content}
-                    </a>
-                  ) : (
-                    <div key={item.id || index}>{content}</div>
-                  );
+                  // A plain wrapper (not a link) so the video player inside can be used.
+                  return <div key={item.id || index}>{content}</div>;
                 })
               )}
             </div>
