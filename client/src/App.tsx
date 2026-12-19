@@ -7,7 +7,6 @@ import { getPageMeta } from "@shared/pageMeta";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { SiteDataProvider } from "./contexts/SiteDataContext";
-import { AdminAuthProvider } from "./contexts/AdminAuthContext";
 import SmoothScroll from "./components/layout/SmoothScroll";
 import CustomCursor from "./components/ui/CustomCursor";
 import Home from "./pages/Home";
@@ -19,7 +18,6 @@ import Insights from "./pages/Insights";
 import Terms from "./pages/Terms";
 import Privacy from "./pages/Privacy";
 import Licensing from "./pages/Licensing";
-import Admin from "./pages/Admin";
 
 /** Keeps the tab title and description in step with the current page. */
 function PageMeta() {
@@ -44,7 +42,6 @@ function Router() {
       <Route path="/terms" component={Terms} />
       <Route path="/privacy" component={Privacy} />
       <Route path="/licensing" component={Licensing} />
-      <Route path="/admin" component={Admin} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
@@ -56,7 +53,6 @@ function App() {
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light" switchable={true}>
         <SiteDataProvider>
-          <AdminAuthProvider>
             <SmoothScroll>
               <TooltipProvider>
                 <CustomCursor />
@@ -65,7 +61,6 @@ function App() {
                 <Router />
               </TooltipProvider>
             </SmoothScroll>
-          </AdminAuthProvider>
         </SiteDataProvider>
       </ThemeProvider>
     </ErrorBoundary>

@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { useState, useEffect } from "react";
-import { Menu, X, Sun, Moon, Shield, Sparkles } from "lucide-react";
+import { Menu, X, Sun, Moon, Sparkles } from "lucide-react";
 import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useSiteData } from "@/contexts/SiteDataContext";
@@ -101,21 +101,6 @@ export default function Navbar() {
               </button>
             )}
 
-            {/* Admin Portal Link */}
-            <Link href="/admin">
-              <button
-                className={`w-9 h-9 rounded-md border flex items-center justify-center transition-colors ${
-                  location === "/admin"
-                    ? "bg-primary text-background border-primary"
-                    : "border-border text-muted-foreground hover:text-primary hover:border-primary/40"
-                }`}
-                aria-label="Admin Portal"
-                title="Admin Management Console"
-              >
-                <Shield size={16} />
-              </button>
-            </Link>
-
             {/* Quick Consultation CTA */}
             <Link href="/contact">
               <Button
@@ -200,11 +185,6 @@ export default function Navbar() {
                 ))}
 
                 <div className="pt-6 border-t border-border/40 flex flex-col gap-3">
-                  <Link href="/admin" onClick={() => setIsOpen(false)}>
-                    <Button variant="outline" className="w-full justify-start gap-2 text-xs">
-                      <Shield size={14} /> Admin Content Management
-                    </Button>
-                  </Link>
                   <Link href="/contact" onClick={() => setIsOpen(false)}>
                     <Button className="w-full bg-primary text-background text-xs">
                       Start Consultation

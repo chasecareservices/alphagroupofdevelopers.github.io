@@ -63,11 +63,6 @@ export const PAGE_META: Record<string, PageMeta> = {
     title: `Licensing | ${SITE_NAME}`,
     description: "Licensing information for software and content from AlphaGroupOfDevelopers.",
   },
-  "/admin": {
-    title: `Admin | ${SITE_NAME}`,
-    description: "Site administration.",
-    noindex: true,
-  },
 };
 
 export const NOT_FOUND_META: PageMeta = {
