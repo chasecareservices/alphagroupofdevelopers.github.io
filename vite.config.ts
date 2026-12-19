@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { defineConfig, type Plugin, type ViteDevServer } from "vite";
 import { vitePluginManusRuntime } from "vite-plugin-manus-runtime";
+import { PAGE_META, SITE_URL, type PageMeta } from "./shared/pageMeta";
 
 // =============================================================================
 // Manus Debug Collector - Vite Plugin
@@ -150,7 +151,73 @@ function vitePluginManusDebugCollector(): Plugin {
   };
 }
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector()];
+// =============================================================================
+// Per-page HTML for GitHub Pages
+// GitHub Pages serves /services from services.html with HTTP 200. Without these
+// files every page except the home page falls through to 404.html (status 404)
+// and all pages share the home page's title and description.
+// =============================================================================
+
+function escapeAttr(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function applyPageMeta(html: string, route: string, meta: PageMeta) {
+  const url = route === "/" ? `${SITE_URL}/` : `${SITE_URL}${route}`;
+  const title = escapeAttr(meta.title);
+  const description = escapeAttr(meta.description);
+  const replacements: Array<[RegExp, string]> = [
+    [/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`],
+    [/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${description}$2`],
+    [/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`],
+    [/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`],
+    [/(<meta property="og:title" content=")[^"]*(")/, `$1${title}$2`],
+    [/(<meta property="og:description" content=")[^"]*(")/, `$1${description}$2`],
+    [/(<meta name="twitter:title" content=")[^"]*(")/, `$1${title}$2`],
+    [/(<meta name="twitter:description" content=")[^"]*(")/, `$1${description}$2`],
+    [/(<meta name="robots" content=")[^"]*(")/, `$1${meta.noindex ? "noindex, nofollow" : "index, follow"}$2`],
+  ];
+  for (const [pattern, replacement] of replacements) {
+    if (!pattern.test(html)) {
+      throw new Error(`page-meta: index.html has no match for ${pattern}`);
+    }
+    html = html.replace(pattern, replacement);
+  }
+  return html;
+}
+
+function vitePluginPageMeta(): Plugin {
+  let outDir = "";
+  return {
+    name: "page-meta",
+    apply: "build",
+    configResolved(config) {
+      outDir = config.build.outDir;
+    },
+    closeBundle() {
+      const indexPath = path.join(outDir, "index.html");
+      const template = fs.readFileSync(indexPath, "utf-8");
+      for (const [route, meta] of Object.entries(PAGE_META)) {
+        const html = applyPageMeta(template, route, meta);
+        const file = route === "/" ? "index.html" : `${route.slice(1)}.html`;
+        fs.writeFileSync(path.join(outDir, file), html, "utf-8");
+      }
+    },
+  };
+}
+
+const plugins = [
+  react(),
+  tailwindcss(),
+  jsxLocPlugin(),
+  vitePluginManusRuntime(),
+  vitePluginManusDebugCollector(),
+  vitePluginPageMeta(),
+];
 
 export default defineConfig({
   plugins,

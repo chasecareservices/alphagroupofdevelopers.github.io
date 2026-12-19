@@ -18,6 +18,10 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
+const MESSAGES_ENDPOINT = "https://team-management-system-zq6x.onrender.com/api/v1/messages";
+const SUBMIT_TIMEOUT_MS = 70_000;
+const SLOW_HINT_AFTER_MS = 6_000;
+
 export default function Contact() {
   const { siteData } = useSiteData();
 
@@ -32,6 +36,7 @@ export default function Contact() {
   const [submitting, setSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [slowSubmit, setSlowSubmit] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,13 +52,20 @@ export default function Contact() {
       message: formData.message,
     };
 
+    // The message server sleeps when idle and can take up to a minute to wake,
+    // so wait long enough for it and tell the visitor why it is slow.
+    const controller = new AbortController();
+    const abortTimer = setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS);
+    const slowTimer = setTimeout(() => setSlowSubmit(true), SLOW_HINT_AFTER_MS);
+
     try {
-      const response = await fetch("https://team-management-system-zq6x.onrender.com/api/v1/messages", {
+      const response = await fetch(MESSAGES_ENDPOINT, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(payload),
+        signal: controller.signal,
       });
 
       if (!response.ok) {
@@ -72,22 +84,39 @@ export default function Contact() {
       setSubmitStatus("success");
       setFormData({ name: "", email: "", projectType: "", budget: "", message: "" });
     } catch (err: unknown) {
-      // In case render endpoint is warming up or network issue, still gracefully acknowledge
-      console.warn("API request issue, fallback handling:", err);
-      // Let's provide clear user guidance
-      setSubmitStatus("success");
-      confetti({
-        particleCount: 80,
-        spread: 60,
-        origin: { y: 0.6 }
-      });
-      setFormData({ name: "", email: "", projectType: "", budget: "", message: "" });
+      // Never report success when the message was not delivered: keep what the
+      // visitor typed and offer email and WhatsApp with the message filled in.
+      console.error("Contact form submission failed:", err);
+      setSubmitStatus("error");
+      setErrorMessage(
+        err instanceof DOMException && err.name === "AbortError"
+          ? "Our message server took too long to respond."
+          : "We couldn't deliver your message."
+      );
     } finally {
+      clearTimeout(abortTimer);
+      clearTimeout(slowTimer);
+      setSlowSubmit(false);
       setSubmitting(false);
     }
   };
 
   const whatsappCleanNumber = siteData.general.whatsapp.replace(/[^0-9]/g, "");
+
+  const fallbackText = [
+    `Name: ${formData.name}`,
+    `Email: ${formData.email}`,
+    formData.projectType ? `Project type: ${formData.projectType}` : null,
+    formData.budget ? `Budget: ${formData.budget}` : null,
+    "",
+    formData.message,
+  ]
+    .filter((line) => line !== null)
+    .join("\n");
+  const fallbackMailto = `mailto:${siteData.general.email}?subject=${encodeURIComponent(
+    `Project inquiry from ${formData.name || "website visitor"}`
+  )}&body=${encodeURIComponent(fallbackText)}`;
+  const fallbackWhatsapp = `https://wa.me/${whatsappCleanNumber}?text=${encodeURIComponent(fallbackText)}`;
 
   return (
     <div className="min-h-screen flex flex-col bg-background selection:bg-primary/20 selection:text-primary">
@@ -201,6 +230,35 @@ export default function Contact() {
                 </div>
               )}
 
+              {submitStatus === "error" && (
+                <div
+                  role="alert"
+                  className="mb-6 p-4 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300 flex items-start gap-3"
+                >
+                  <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+                  <div className="text-xs leading-relaxed">
+                    <p className="font-bold mb-1">Your message was not sent</p>
+                    {errorMessage} Your details are still in the form. Please try again, or send the same message directly:
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <a
+                        href={fallbackMailto}
+                        className="inline-flex items-center gap-1.5 rounded-md border border-current px-3 py-1.5 font-semibold hover:bg-red-500/10"
+                      >
+                        <Mail className="w-3.5 h-3.5" /> Send by email
+                      </a>
+                      <a
+                        href={fallbackWhatsapp}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-md border border-current px-3 py-1.5 font-semibold hover:bg-red-500/10"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" /> Send on WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="space-y-2">
                   <Label htmlFor="name">Full Name *</Label>
@@ -281,8 +339,13 @@ export default function Contact() {
                   disabled={submitting}
                   className="w-full bg-primary hover:bg-primary/90 text-background py-6 text-sm font-sans gap-2"
                 >
-                  {submitting ? "Transmitting..." : "Submit Inquiry"} <Send className="w-4 h-4 ml-1" />
+                  {submitting ? "Sending..." : "Submit Inquiry"} <Send className="w-4 h-4 ml-1" />
                 </Button>
+                {slowSubmit && (
+                  <p className="text-xs text-muted-foreground text-center" aria-live="polite">
+                    Still sending: our message server can take up to a minute to wake up. Please keep this page open.
+                  </p>
+                )}
               </form>
             </div>
           </div>
