@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { SocialIcon } from "react-social-icons";
 import { useSiteData } from "@/contexts/SiteDataContext";
-import { Shield, Clock, MapPin, Mail, Phone } from "lucide-react";
+import { Clock, MapPin, Mail, Phone } from "lucide-react";
 import { useState, useEffect } from "react";
 import Logo from "@/components/Logo";
 
@@ -65,16 +65,13 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Governance & Admin */}
+          {/* Governance */}
           <div className="space-y-4">
             <h4 className="text-xs uppercase tracking-widest text-primary-foreground/50 font-mono">Governance</h4>
             <div className="grid grid-cols-1 gap-2.5 text-xs font-sans text-primary-foreground/80">
               <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
               <Link href="/privacy" className="hover:text-white transition-colors">Privacy & Security</Link>
               <Link href="/licensing" className="hover:text-white transition-colors">Agency Licensing</Link>
-              <Link href="/admin" className="hover:text-white transition-colors inline-flex items-center gap-1.5 pt-2 text-primary-foreground font-medium">
-                <Shield className="w-3.5 h-3.5" /> Admin Console
-              </Link>
             </div>
           </div>
 
