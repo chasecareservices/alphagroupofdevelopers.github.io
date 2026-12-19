@@ -76,14 +76,14 @@ export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
           }`}
         >
           <img
-            src={s.image || "/alpha_banner.webp"}
+            src={s.image || "/hero/at-work.webp"}
             alt=""
             loading={i === 0 ? "eager" : "lazy"}
             fetchPriority={i === 0 ? "high" : "auto"}
             decoding="async"
-            // Slight blur (and scale, to hide blurred edges) turns any words in
-            // the photo into texture so they don't compete with the headline.
-            className={`h-full w-full scale-105 object-cover blur-[2px] ${
+            // focus keeps the people in frame when a narrow screen crops the photo
+            style={{ objectPosition: s.focus || "center" }}
+            className={`h-full w-full object-cover ${
               i === active && !reduceMotion ? "hero-kenburns" : ""
             }`}
           />
@@ -93,7 +93,7 @@ export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
       {/* Shade so the text reads over any photo */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/70 to-black/30"
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/65 to-black/15 max-md:via-black/75 max-md:to-black/50"
       />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
 

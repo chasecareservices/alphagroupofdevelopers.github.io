@@ -26,6 +26,8 @@ export interface HeroSlide {
   title: string;
   desc: string;
   image: string;
+  /** CSS object-position for the photo, e.g. "70% center", so small screens keep the people in view. */
+  focus?: string;
   primaryCtaText: string;
   primaryCtaLink: string;
   secondaryCtaText: string;
