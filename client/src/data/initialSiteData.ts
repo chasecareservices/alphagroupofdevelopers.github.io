@@ -33,7 +33,7 @@ export const initialSiteData: SiteData = {
       id: "slide-1",
       title: "Building Digital Solutions for Ghana's Future",
       desc: "We transform complex business challenges into elegant, resilient software solutions that drive growth, trust, and lasting innovation.",
-      image: "/alpha_banner.webp",
+      image: "/hero-network.webp",
       primaryCtaText: "Explore our work",
       primaryCtaLink: "/projects",
       secondaryCtaText: "Initiate consultation",
