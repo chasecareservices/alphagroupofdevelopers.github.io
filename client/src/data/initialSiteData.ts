@@ -194,6 +194,32 @@ export const initialSiteData: SiteData = {
   ],
   projects: [
     {
+      id: "proj-allshop",
+      client: "AllShop Ghana",
+      title: "Marketplace for Verified Physical Shops",
+      desc: "Ghana's real shops, open online. Every shop is checked and has an address you can visit, and buyers pay with Mobile Money or card into a held payment that only reaches the shop once the order is collected. Shops get a seller app with order alerts, Mobile Money payouts and a sales dashboard.",
+      tags: ["Marketplace", "Mobile Money", "Full Stack"],
+      category: "E-commerce",
+      link: "https://allshopghana.com",
+      year: "2026",
+      featured: true,
+      image: "/projects/allshop-ghana.webp",
+      video: "/projects/allshop-ghana.mp4"
+    },
+    {
+      id: "proj-nkabom",
+      client: "Nkabom Fix",
+      title: "Neighbourhood Repairs, Tracked",
+      desc: "Residents report broken pipes, blocked drains and dark streetlights by web form, WhatsApp or a local steward, and get a tracking number straight away. Homeowners post jobs and compare prices from checked local fixers, and plumbers, electricians and other tradespeople get paid jobs on WhatsApp.",
+      tags: ["Civic Tech", "WhatsApp", "Marketplace"],
+      category: "SaaS & Web App",
+      link: "https://nkabom-fix.vercel.app",
+      year: "2026",
+      featured: true,
+      image: "/projects/nkabom-fix.webp",
+      video: "/projects/nkabom-fix.mp4"
+    },
+    {
       id: "proj-1",
       client: "Scanty's Closet",
       title: "High-End E-Commerce Storefront",

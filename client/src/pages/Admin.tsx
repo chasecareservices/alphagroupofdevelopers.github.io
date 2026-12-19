@@ -1149,6 +1149,25 @@ export default function Admin() {
                       />
                     </div>
 
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label>Cover image (optional)</Label>
+                        <Input
+                          value={editingProject.image || ""}
+                          onChange={e => setEditingProject({ ...editingProject, image: e.target.value })}
+                          placeholder="/projects/my-product.webp"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Video (optional, MP4)</Label>
+                        <Input
+                          value={editingProject.video || ""}
+                          onChange={e => setEditingProject({ ...editingProject, video: e.target.value })}
+                          placeholder="/projects/my-product.mp4"
+                        />
+                      </div>
+                    </div>
+
                     <div className="space-y-2">
                       <Label>Tags (comma separated)</Label>
                       <Input
