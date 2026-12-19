@@ -58,16 +58,6 @@ export const initialSiteData: SiteData = {
       primaryCtaLink: "/insights",
       secondaryCtaText: "Get in touch",
       secondaryCtaLink: "/contact"
-    },
-    {
-      id: "slide-4",
-      title: "Your Strategic Digital Transformation Partner",
-      desc: "From mission-critical national infrastructure to high-converting commerce platforms, we construct the foundations required to scale.",
-      image: "/alpha_business_card_updated.webp",
-      primaryCtaText: "Explore projects",
-      primaryCtaLink: "/projects",
-      secondaryCtaText: "Contact engineers",
-      secondaryCtaLink: "/contact"
     }
   ],
   stats: [
@@ -281,18 +271,6 @@ export const initialSiteData: SiteData = {
       email: "kingsley@alphagroup.dev"
     },
     {
-      id: "tm-2",
-      name: "Godfred Fokuo",
-      role: "Co-Founder & User Experience Lead",
-      image: "/Godfred Fokuo.jpeg",
-      background: "Full Stack Developer & Behavioral Economics Enthusiast.",
-      expertise: "Making Software Easy to Use and Engaging.",
-      bio: "Bridges the crucial divide between computer science and human psychology. Godfred ensures that complex technical solutions feel effortless, delightful, and natural for end-users to adopt.",
-      linkedin: "https://linkedin.com",
-      github: "https://github.com",
-      email: "godfred@alphagroup.dev"
-    },
-    {
       id: "tm-3",
       name: "George Essel",
       role: "Interface & Product Designer",
@@ -335,7 +313,7 @@ export const initialSiteData: SiteData = {
       category: "Strategy",
       date: "January 2024",
       readTime: "6 min read",
-      author: "Godfred Fokuo",
+      author: "Alpha Engineering Team",
       excerpt: "Exploring the intersection of systems architecture, behavioral ergonomics, and sustainable codebase maintenance.",
       content: "Software rot is one of the most expensive hidden taxes on modern businesses. When software is rushed without strict domain typing and modular boundaries, subsequent feature releases slow down exponentially. The Alpha Group methodology implements architectural guardrails early, ensuring that teams can continue building new capabilities ten years later with the exact same velocity as day one."
     }

@@ -1423,7 +1423,7 @@ export default function Admin() {
                         onChange={e => setEditingTeamMember({ ...editingTeamMember, image: e.target.value })}
                         placeholder="/Founder.jpeg or https://..."
                       />
-                      <p className="text-[10px] text-muted-foreground">Available local images: /Founder.jpeg, /Godfred Fokuo.jpeg, /livingstone.jpeg, /george.jpeg</p>
+                      <p className="text-[10px] text-muted-foreground">Available local images: /Founder.jpeg, /george.jpeg</p>
                     </div>
 
                     <div className="space-y-2">
