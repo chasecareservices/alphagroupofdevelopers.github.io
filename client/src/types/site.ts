@@ -134,5 +134,5 @@ export interface SiteData {
   team: TeamMember[];
   insights: InsightArticle[];
   testimonials: TestimonialItem[];
-  lastUpdated: string;
+  lastUpdated?: string;
 }

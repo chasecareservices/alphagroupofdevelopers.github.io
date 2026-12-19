@@ -19,6 +19,7 @@ import Insights from "./pages/Insights";
 import Terms from "./pages/Terms";
 import Privacy from "./pages/Privacy";
 import Licensing from "./pages/Licensing";
+import Events from "./pages/Events";
 import Admin from "./pages/Admin";
 
 /** Keeps the tab title and description in step with the current page. */
@@ -40,6 +41,7 @@ function Router() {
       <Route path="/services" component={Services} />
       <Route path="/projects" component={Projects} />
       <Route path="/insights" component={Insights} />
+      <Route path="/events" component={Events} />
       <Route path="/contact" component={Contact} />
       <Route path="/terms" component={Terms} />
       <Route path="/privacy" component={Privacy} />
