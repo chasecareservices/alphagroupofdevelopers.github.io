@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import useEmblaCarousel from "embla-carousel-react";
 import {
   Rocket,
   Code2,
@@ -19,8 +18,8 @@ import {
   Sparkles,
   ChevronRight
 } from "lucide-react";
-import { useEffect } from "react";
 import Tilt from "react-parallax-tilt";
+import HeroSlider from "@/components/HeroSlider";
 import { useSiteData } from "@/contexts/SiteDataContext";
 
 const iconMap: Record<string, any> = {
@@ -37,16 +36,6 @@ const iconMap: Record<string, any> = {
 
 export default function Home() {
   const { siteData } = useSiteData();
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
-
-  useEffect(() => {
-    if (emblaApi) {
-      const intervalId = setInterval(() => {
-        emblaApi.scrollNext();
-      }, 5500);
-      return () => clearInterval(intervalId);
-    }
-  }, [emblaApi]);
 
   const featuredProjects = siteData.projects.filter(p => p.featured).slice(0, 4);
 
@@ -68,96 +57,8 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Hero Slider Section */}
-        <section className="relative overflow-hidden bg-background">
-          <div className="embla" ref={emblaRef}>
-            <div className="embla__container flex">
-              {siteData.heroSlides.map((slide, index) => (
-                <div key={slide.id || index} className="embla__slide flex-[0_0_100%] min-w-0 relative">
-                  <div className="container mx-auto px-6 py-20 md:py-36">
-                    <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
-                      <div className="max-w-xl z-20">
-                        <motion.div
-                          initial={{ opacity: 0, y: 20 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          viewport={{ once: true }}
-                          className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-mono uppercase tracking-widest mb-6"
-                        >
-                          <Sparkles className="w-3 h-3 text-primary" /> Alpha Software Architecture
-                        </motion.div>
-
-                        <motion.h1
-                          initial={{ opacity: 0, y: 30 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          viewport={{ once: true }}
-                          className="text-4xl sm:text-5xl lg:text-7xl font-serif font-bold text-primary leading-[1.1] mb-6 tracking-tight"
-                        >
-                          {slide.title}
-                        </motion.h1>
-
-                        <motion.p
-                          initial={{ opacity: 0, y: 30 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          viewport={{ once: true }}
-                          transition={{ delay: 0.1 }}
-                          className="text-base md:text-xl text-muted-foreground font-sans leading-relaxed mb-8 max-w-lg"
-                        >
-                          {slide.desc}
-                        </motion.p>
-
-                        <motion.div
-                          initial={{ opacity: 0, y: 30 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          viewport={{ once: true }}
-                          transition={{ delay: 0.2 }}
-                          className="flex flex-col sm:flex-row gap-4 sm:gap-6"
-                        >
-                          <Link href={slide.primaryCtaLink || "/projects"}>
-                            <Button size="lg" className="px-8 py-6 text-base bg-primary hover:bg-primary/90 text-background rounded-none">
-                              {slide.primaryCtaText || "See our work"} <ArrowRight className="w-4 h-4 ml-2" />
-                            </Button>
-                          </Link>
-                          <Link href={slide.secondaryCtaLink || "/contact"}>
-                            <Button variant="outline" size="lg" className="px-8 py-6 text-base border-primary text-primary hover:bg-primary/5 rounded-none">
-                              {slide.secondaryCtaText || "Contact us"}
-                            </Button>
-                          </Link>
-                        </motion.div>
-                      </div>
-
-                      <motion.div
-                        initial={{ opacity: 0, scale: 0.96 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        className="relative hidden md:block"
-                      >
-                        <Tilt
-                          tiltMaxAngleX={6}
-                          tiltMaxAngleY={6}
-                          glareEnable={true}
-                          glareMaxOpacity={0.12}
-                          glareColor="#ffffff"
-                        >
-                          <div className="bg-secondary/40 p-4 rounded-xl border border-border shadow-2xl overflow-hidden aspect-[4/3]">
-                            <img
-                              src={slide.image || "/alpha_banner.webp"}
-                              alt="AlphaGroupOfDevelopers showcase"
-                              width={1200}
-                              height={900}
-                              loading={index === 0 ? "eager" : "lazy"}
-                              decoding="async"
-                              className="w-full h-full object-cover rounded-lg"
-                            />
-                          </div>
-                        </Tilt>
-                      </motion.div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* Hero: full-width background slider */}
+        <HeroSlider slides={siteData.heroSlides} />
 
         {/* Clientele Marquee Section */}
         <section className="py-14 border-y border-border bg-secondary/15 overflow-hidden relative">
